@@ -42,13 +42,16 @@ app-example
 /ios
 /android
 
-/config
-.env.ts
+/config/firebase.js
 .env
 .env.*
 .firebase.js
-config
 
 # local env files
 .env
 .env*.local
+
+# Editor
+.vscode/
+
+!.env.example

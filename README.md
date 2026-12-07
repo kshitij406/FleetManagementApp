@@ -1,52 +1,58 @@
 # Fleet Management App
 
-Mobile fleet operations dashboard for tracking vehicles, maintenance, fuel usage, and work orders. Designed for dispatch and maintenance teams to get an at-a-glance view of fleet health and take action quickly.
+A mobile dashboard for fleet operations. Dispatch and maintenance teams can see fleet health at a glance, log fuel, report issues and track work orders from a phone.
 
-## Tech Stack
+It is the mobile client for [FleetManagementApi](https://github.com/kshitij406/FleetManagementApi), an ASP.NET Core API backed by MySQL.
 
-React Native, Expo, TypeScript, C# .NET API, MySQL.
+## Features
 
-## Core Features
+- **Dashboard:** total and active vehicles, open work orders
+- **Fleet:** vehicles with status, odometer and assigned driver
+- **Work orders:** list and track maintenance tickets by priority and status
+- **Fuel logging:** record fill-ups against a vehicle and driver
+- **Issue reporting:** raise a problem from the field
+- **Sign-in:** Firebase Authentication
 
-Dashboard analytics, Preventative Maintenance scheduling, Fuel logging, Work Order tracking.
+## Tech stack
 
-## Setup Instructions
+React Native, Expo (Expo Router), TypeScript and React Native Firebase on the client. The backend is C# / ASP.NET Core with MySQL.
 
-Backend API (C# .NET)
+## Getting started
 
-```bash
-cd path/to/backend
-dotnet restore
-dotnet run
+You need Node.js 20+, the Android or iOS toolchain, and a running copy of [FleetManagementApi](https://github.com/kshitij406/FleetManagementApi).
+
+1. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+2. Configure the environment:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+   Set `EXPO_PUBLIC_API_BASE_URL` to your API. The default `10.0.2.2` reaches the host machine from the Android emulator.
+
+3. Add your Firebase config files (not committed):
+   - `android/app/google-services.json`
+   - `ios/GoogleService-Info.plist`
+
+4. Build and run natively. React Native Firebase uses native modules, so Expo Go is not supported:
+
+   ```bash
+   npx expo prebuild
+   npx expo run:android   # or: npx expo run:ios
+   ```
+
+## Project structure
+
 ```
-
-Mobile App (React Native Expo)
-
-Copy `.env.example` to `.env` and fill in the token URL and API credentials. Credentials are never committed.
-
-```bash
-cd path/to/learning_react
-npm install
-npx expo start
-```
-
-## Firebase Auth Setup (Native)
-
-This app uses React Native Firebase. Expo Go does not support custom native modules.
-
-1. Add Firebase config files
-- `android/app/google-services.json`
-- `ios/GoogleService-Info.plist`
-
-2. Prebuild and run a native build
-
-```bash
-npx expo prebuild
-npx expo run:android
-```
-
-For iOS:
-
-```bash
-npx expo run:ios
+app/(screens)/   welcome, login and sign-up screens
+app/(tabs)/      dashboard, fleet and work-order tabs
+app/             fuel log and issue report screens
+services/        API clients (assets, work orders, fuel logs, dashboard)
+context/, hooks/ authentication state
+config/env.ts    API base URL from the environment
 ```
